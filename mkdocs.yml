@@ -1,0 +1,45 @@
+site_name: "IASNE 产品与技术重构文档"
+site_url: "https://listentoatree.github.io/lap-doc/"
+repo_url: "https://github.com/ListenToATree/lap-doc"
+repo_name: ListenToATree/lap-doc
+docs_dir: site_docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - 首页: index.md
+  - 现状分析: 01-current-product-analysis.md
+  - 功能保留矩阵: 02-feature-preservation-matrix.md
+  - 现有架构: 03-current-architecture.md
+  - 重构目标与原则: 04-refactor-goals.md
+  - 性能重构方案: 05-performance-plan.md
+  - 透明度重构方案: 06-transparency-plan.md
+  - 迁移路线图: 07-migration-roadmap.md
+  - 验收与回归: 08-acceptance-regression.md
+  - 风险与治理: 09-risk-governance.md
+  - 部署说明: 10-deployment.md
+  - 接口级追踪矩阵: 11-api-traceability-matrix.md
+  - 接口级回归用例: 12-api-regression-test-cases.md

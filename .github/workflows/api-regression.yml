@@ -1,39 +1,39 @@
 name: API Regression Tests
 on:
-  workflow_dispatch:
-    inputs:
-      api_base_url:
-        description: "Backend API base URL (leave empty to start backend locally)"
-        required: false
-        default: ""
-      test_username:
-        description: "Test user username (optional)"
-        required: false
-        default: ""
-      test_password:
-        description: "Test user password (optional)"
-        required: false
-        default: ""
+    workflow_dispatch:
+        inputs:
+            api_base_url:
+                description: "Backend API base URL (leave empty to start backend locally)"
+                required: false
+                default: ""
+            test_username:
+                description: "Test user username (optional)"
+                required: false
+                default: ""
+            test_password:
+                description: "Test user password (optional)"
+                required: false
+                default: ""
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.12"
 
-      - name: Install test dependencies
-        run: pip install -r tests/requirements-test.txt
+            - name: Install test dependencies
+              run: pip install -r tests/requirements-test.txt
 
-      - name: Run API regression tests
-        env:
-          API_BASE_URL: ${{ inputs.api_base_url || secrets.API_BASE_URL || 'http://127.0.0.1:18000' }}
-          API_TEST_USERNAME: ${{ inputs.test_username || secrets.API_TEST_USERNAME }}
-          API_TEST_PASSWORD: ${{ inputs.test_password || secrets.API_TEST_PASSWORD }}
-          API_TEST_VESSEL_ID: ${{ secrets.API_TEST_VESSEL_ID || '1' }}
-        run: |
-          echo "Testing against: $API_BASE_URL"
-          python -m pytest tests/api/ -v --tb=short -x 2>&1 || true
+            - name: Run API regression tests
+              env:
+                  API_BASE_URL: ${{ inputs.api_base_url || secrets.API_BASE_URL || 'http://127.0.0.1:18000' }}
+                  API_TEST_USERNAME: ${{ inputs.test_username || secrets.API_TEST_USERNAME }}
+                  API_TEST_PASSWORD: ${{ inputs.test_password || secrets.API_TEST_PASSWORD }}
+                  API_TEST_VESSEL_ID: ${{ secrets.API_TEST_VESSEL_ID || '1' }}
+              run: |
+                  echo "Testing against: $API_BASE_URL"
+                  python -m pytest tests/api/ -v --tb=short -x 2>&1 || true
